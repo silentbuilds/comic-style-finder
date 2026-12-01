@@ -499,23 +499,44 @@ Best if an outside-to-inside reveal can explain a fictional structure.|Avoid if 
       return `${i?'<span class="progress-arrow" aria-hidden="true">→</span>':''}<button type="button" class="progress-step ${isActive?'active':done?'complete':''}" ${disabled?'disabled':''} data-step="${n}" ${isActive?'aria-current="step"':''}><span class="step-num">${done?'✓':String(n).padStart(2,'0')}</span>${label}</button>`;
     }).join('');
   }
-  function intro(step,title,description){return `<div class="stage-intro"><span class="step-counter">0${step} / 04</span><p class="eyebrow"><span class="warm-dot">✳</span> ${step===4?'THE STYLE DISCOVERY':'FIND YOUR COMIC STYLE'}</p><h1 id="wizardTitle" tabindex="-1">${title}</h1><p class="lead">${description}</p></div>`;}
+  // One small outline vocabulary for the guided choices; no network icon dependency.
+  function choiceIcon(key){
+    const icons={
+      comedy:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1 3 4 3 4-3 4-3M8 8h.01M16 8h.01"/>',
+      romance:'<path d="m12 20-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/>',
+      mystery:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+      slice:'<path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM16 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2"/>',
+      fantasy:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4M18 4h4"/>',
+      scifi:'<circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-30 12 12)"/>',
+      horror:'<path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/>',
+      adventure:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/>',
+      educational:'<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/>',
+      warm:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+      mysterious:'<path d="M8 21V11h8v10M6 21h12M12 8c-4-1-1-5 0-6 1 2 4 5 0 6Z"/>',
+      dynamic:'<path d="m13 2-9 12h7l-1 8L21 9h-8Z"/>',
+      cerebral:'<path d="M9 4a3 3 0 0 0-5 3 4 4 0 0 0-1 7 4 4 0 0 0 6 5M15 4a3 3 0 0 1 5 3 4 4 0 0 1 1 7 4 4 0 0 1-6 5M9 3v18M15 3v18M4 9h2M18 9h2M5 15h2M17 15h2"/>',
+      any:'<path d="m4 7 4-3 4 3 4-3 4 3v10l-4 3-4-3-4 3-4-3ZM8 4v16M16 4v16"/>'
+    };
+    const aliases={playful:'comedy',dreamy:'horror',intimate:'romance'};
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[aliases[key]||key]||icons.any}</svg>`;
+  }
+  function intro(step,title,description){return `<div class="stage-intro"><h1 id="wizardTitle" tabindex="-1">${title}</h1><p class="lead">${description}</p></div>`;}
   function footer(back,next,note,disabled=false,nextAction='next'){
     return `<div class="stage-footer"><div class="footer-note">${note}</div><div class="footer-actions">${back?'<button type="button" class="btn btn-secondary" data-action="previous">← Back</button>':''}<button type="button" class="btn btn-primary" data-action="${nextAction}" ${disabled?'disabled':''}>${next} <span class="button-arrow" aria-hidden="true">→</span></button></div></div>`;
   }
   function renderGenre(){
-    const genreCards=GENRE_ORDER.map(key=>{const [emoji,name,desc]=GENRE_UI[key],active=state.genre===key;return `<button type="button" class="choice-card ${active?'active':''}" aria-pressed="${active}" data-genre="${key}"><span class="tick" aria-hidden="true">✓</span><span class="emoji" aria-hidden="true">${emoji}</span><span class="choice-name">${name}</span><span class="choice-desc">${desc}</span></button>`;}).join('');
+    const genreCards=GENRE_ORDER.map(key=>{const [,name,desc]=GENRE_UI[key],active=state.genre===key;return `<button type="button" class="choice-card ${active?'active':''}" aria-pressed="${active}" data-genre="${key}"><span class="tick" aria-hidden="true">✓</span><span class="choice-icon" aria-hidden="true">${choiceIcon(key)}</span><span class="choice-name">${name}</span><span class="choice-desc">${desc}</span></button>`;}).join('');
     return `<section class="stage-surface" aria-labelledby="stageTitle">${intro(1,'What kind of <em>story?</em>','Pick the closest story category. Next, choose the reader’s feeling and reading format. No script or art knowledge needed.')}
       <div class="stage-body"><p class="section-kicker" id="stageTitle">Choose one starting point</p><div class="genre-grid">${genreCards}</div><p class="inline-help">Not an exact fit? Pick the closest one—you can change it later.</p>
       </div>${footer(false,'Choose the feeling','Story type describes the story you want to tell. You’ll explore its look after the three questions.',!state.genre)}</section>`;
   }
   function renderFeeling(){
-    const cards=FEELING_ORDER.map(k=>{const [emoji,name,desc]=FEELING_UI[k],active=state.mood===k;return `<button type="button" class="choice-card mood-card ${active?'active':''}" data-mood="${k}" aria-pressed="${active}"><span class="tick" aria-hidden="true">✓</span><span class="emoji" aria-hidden="true">${emoji}</span><span class="choice-name">${name}</span><span class="choice-desc">${desc}</span></button>`;}).join('');
+    const cards=FEELING_ORDER.map(k=>{const [,name,desc]=FEELING_UI[k],active=state.mood===k;return `<button type="button" class="choice-card mood-card ${active?'active':''}" data-mood="${k}" aria-pressed="${active}"><span class="tick" aria-hidden="true">✓</span><span class="choice-icon" aria-hidden="true">${choiceIcon(k)}</span><span class="choice-name">${name}</span><span class="choice-desc">${desc}</span></button>`;}).join('');
     return `<section class="stage-surface" aria-labelledby="stageTitle">${intro(2,'How should readers <em>feel?</em>','The same kind of story can be funny, tender, tense or surprising. Pick the reaction you want most.')}
       <div class="stage-body"><p class="section-kicker" id="stageTitle">Choose the emotion to emphasize</p><div class="choice-grid">${cards}</div><p class="inline-help">There are no wrong answers. “Surprise me” is a valid choice.</p></div>${footer(true,'Choose the format','The mood influences the colors, linework and pacing we suggest.')}</section>`;
   }
   function renderFormat(){
-    const cards=FORMAT_ORDER.map(k=>{const [icon,name,desc]=FORMAT_UI[k],active=state.format===k;return `<button type="button" class="choice-card format-card ${active?'active':''}" data-format="${k}" aria-pressed="${active}"><span class="tick" aria-hidden="true">✓</span><span class="mini-layout format-${k}" aria-hidden="true">${k==='any'?'✳':k==='social'?'<svg viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="28" y="2" width="24" height="32" rx="2"/><rect x="23" y="6" width="24" height="32" rx="2"/><rect x="18" y="10" width="24" height="32" rx="2"/></svg>':'<i></i><i></i><i></i><i></i>'}</span><span class="choice-name">${name}</span><span class="choice-desc">${desc}</span>${k==='page'||k==='strip'?'<span class="format-hint">Works best with simple scenes</span>':''}</button>`;}).join('');
+    const cards=FORMAT_ORDER.map(k=>{const [icon,name,desc]=FORMAT_UI[k],active=state.format===k;return `<button type="button" class="choice-card format-card ${active?'active':''}" data-format="${k}" aria-pressed="${active}"><span class="tick" aria-hidden="true">✓</span><span class="mini-layout format-${k}" aria-hidden="true">${k==='any'?choiceIcon('any'):k==='social'?'<svg viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="28" y="2" width="24" height="32" rx="2"/><rect x="23" y="6" width="24" height="32" rx="2"/><rect x="18" y="10" width="24" height="32" rx="2"/></svg>':'<i></i><i></i><i></i><i></i>'}</span><span class="choice-name">${name}</span><span class="choice-desc">${desc}</span>${k==='page'||k==='strip'?'<span class="format-hint">Works best with simple scenes</span>':''}</button>`;}).join('');
     return `<section class="stage-surface" aria-labelledby="stageTitle">${intro(3,'How will people <em>read it?</em>','Choose a reading format, then an optional storytelling approach. “Not sure yet” keeps your options open.')}
       <div class="stage-body"><p class="section-kicker" id="stageTitle">Choose a reading format</p><div class="choice-grid format-grid">${cards}</div>
       ${state.format==='social'?`<fieldset class="channel-picker"><legend>Social carousel channel</legend><div class="channel-options">${Object.entries(CAROUSEL_CHANNELS).map(([key,label])=>`<label class="channel-option"><input type="radio" name="carouselChannel" value="${key}"${state.carouselChannel===key?' checked':''}>${label}</label>`).join('')}</div></fieldset>`:''}
@@ -544,7 +565,7 @@ Best if an outside-to-inside reveal can explain a fictional structure.|Avoid if 
     const feeling=promptText(feelLabel()).toLowerCase();
     const mood=state.mood!=='any'?` Aim for ${/^[aeiou]/i.test(feeling)?'an':'a'} ${feeling} feeling.`:'';
     const approach=APPROACH_SPECS[state.approach]?` ${APPROACH_SPECS[state.approach]} Approach instructions override sample text and labeling conventions.`:'';
-    return promptText(`Style: ${s.name}. ${s.signature}. ${treatment}${editInstructions()}${mood}${approach}`);
+    return promptText(`Style: ${s.name}. ${s.signature}. ${treatment} Use the story's characters and setting. If a sample image is attached, use it as a reference for visual style, linework, color treatment and texture; follow the story for characters, clothing, setting and action.${editInstructions()}${mood}${approach}`);
   }
   function formatInstructions(){
     if(!FORMAT_SPECS[state.format])return '';
@@ -566,14 +587,15 @@ Best if an outside-to-inside reveal can explain a fictional structure.|Avoid if 
     const fields=[['palette','Color palette'],['linework','Linework'],['texture','Texture / finish'],['pacing','Panel pacing']]
       .map(([key,label])=>`<label>${label}<input data-recipe-field="${key}" value="${esc(r[key])}" maxlength="300"></label>`).join('');
     return `<section class="selected-zone" id="selectionZone" aria-labelledby="selectedTitle">
-      <div class="selected-sample">${preview(s,false)}</div>
       <div class="selected-top"><h1 id="selectedTitle" tabindex="-1">${esc(s.name)}</h1><button class="btn-text" type="button" data-action="clear-selection">← Back to results</button></div>
+      <div class="selected-sample">${preview(s,false)}</div>
       <div class="prompt-block">
         <h2 class="prompt-label">READY-TO-USE STYLE PROMPT</h2>
         <p class="style-prompt" id="stylePromptText">${esc(stylePrompt(s))}</p>
         ${guidance.before?`<p class="generation-size">${esc(guidance.before)}</p>`:''}
-        <button type="button" class="btn btn-primary prompt-copy-button" data-action="copy-style">Copy Style Prompt</button>
-        <p class="prompt-guidance">Replace the bracketed line with your story before you paste.</p>
+        <div class="prompt-actions"><button type="button" class="btn btn-primary prompt-copy-button" data-action="copy-style">Copy Style Prompt</button>
+        <a class="btn btn-secondary" href="${esc(imgUrl(s.id))}" download="comic-style-${String(s.id).padStart(3,'0')}.webp">Save sample</a></div>
+        <p class="prompt-guidance">For a closer match, save the sample and attach it to your image generator. Replace the bracketed line with your story, then paste the prompt. The prompt also works on its own.</p>
         ${guidance.after?`<p class="generation-after"><strong>After generating:</strong> ${esc(guidance.after)}</p>`:''}
       </div>
       <details class="advanced-recipe" id="advancedRecipe"><summary><span><strong>Advanced: Creative Direction</strong><small>Edit the look or copy the reusable style</small></span><span class="advanced-caret" aria-hidden="true">+</span></summary>

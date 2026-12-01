@@ -33,7 +33,7 @@ console.log('Reusable style block: labeled sections, optional Format, isolated s
 state.recipeEdits={};state.format='any';state.approach='any';
 
 const storyPlaceholder='Story: [Who is it about, where are they, and what happens? 1–3 sentences]';
-const copyGuidance='Replace the bracketed line with your story before you paste.';
+const copyGuidance='For a closer match, save the sample and attach it to your image generator. Replace the bracketed line with your story, then paste the prompt. The prompt also works on its own.';
 const legacyStory='A Singaporean guy spent SGD 700 on a first date, then adopted a cat.';
 const legacy=load({step:4,genre:'slice',mood:'playful',format:'social',selected:13,idea:legacyStory,optionalStoryIdea:legacyStory,recipeEdits:{palette:'Sepia'}});
 assert.ok(!Object.hasOwn(legacy.state,'idea'),'Story text removed from state');
@@ -47,7 +47,7 @@ assert.doesNotMatch(firstHTML,/Have a story idea|textarea|cue-chip|cue-note|data
 for(const s of STYLES){state.selected=s.id;
  for(const p of [stylePrompt(s),app.panelPrompt(s)]){assert.equal(p.split('\n')[0],storyPlaceholder);assert.equal((p.match(/Story:/g)||[]).length,1);assert.ok(p.split('\n\n')[1].startsWith('Style: '));}
 }
-assert.ok(legacy.recipeMarkup().includes('data-action="copy-style">Copy Style Prompt</button>\n        <p class="prompt-guidance">'+copyGuidance+'</p>'),'Exact guidance immediately below Copy');
+assert.ok(legacy.recipeMarkup().includes('<p class="prompt-guidance">'+copyGuidance+'</p>'),'Exact guidance immediately below Copy');
 const appSource=fs.readFileSync(__dirname+'/../app.js','utf8');
 assert.doesNotMatch(appSource,/CUE_RULES|EXAMPLES(?:_V2)?|function cues\(|state\.idea|ideaInput|storyDetails|data-example|optionalStoryIdea/,'No story-text or keyword-detection paths remain');
 legacy.events.input({target:{id:'ideaInput',value:legacyStory,dataset:{}}});

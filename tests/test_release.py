@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as temp:
         return subprocess.run([sys.executable,'-B',str(app/'scripts'/name)],cwd=temp,capture_output=True,text=True)
     built=run('build_standalone.py')
     assert built.returncode==0,built.stderr
-    standalone=app/'build/comic-style-finder-v0.1.0.html'
+    standalone=app/'build/comic-style-finder-v0.1.1.html'
     assert standalone.exists(),'Builder writes the standalone into build/'
     assert not (app/standalone.name).exists(),'No versioned generated HTML in the repository root'
     result=run('verify_release.py')

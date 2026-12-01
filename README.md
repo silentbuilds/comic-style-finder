@@ -4,7 +4,7 @@ Find your comic style in 3 questions, then copy a ready-to-use prompt into your 
 
 **[Try it live →](https://ai.rockyfu.com/comic-style-finder)**
 
-[![Version: v0.1.0](https://img.shields.io/badge/version-v0.1.0-355C4B)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/license-MIT-355C4B)](LICENSE) [![No sign-up](https://img.shields.io/badge/no-sign--up-B66B3F)](#privacy) [![Works offline](https://img.shields.io/badge/works-offline-B66B3F)](#run-locally)
+[![Version: v0.1.1](https://img.shields.io/badge/version-v0.1.1-355C4B)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/license-MIT-355C4B)](LICENSE) [![No sign-up](https://img.shields.io/badge/no-sign--up-B66B3F)](#privacy) [![Works offline](https://img.shields.io/badge/works-offline-B66B3F)](#run-locally)
 
 ![The same explorer and plant companion in American Comic, Manga, Watercolor, Pixel Art, Woodcut/Linocut and Mecha Anime styles](docs/readme/hero.jpg)
 

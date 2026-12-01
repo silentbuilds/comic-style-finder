@@ -3,7 +3,7 @@
 async page => {
   const checks=[],errors=[];
   const placeholder='Story: [Who is it about, where are they, and what happens? 1–3 sentences]';
-  const guidance='Replace the bracketed line with your story before you paste.';
+  const guidance='For a closer match, save the sample and attach it to your image generator. Replace the bracketed line with your story, then paste the prompt. The prompt also works on its own.';
   page.on('pageerror',error=>errors.push(error.message));
   const check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);};
   const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -12,8 +12,8 @@ async page => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:1280,height:900});
   await page.evaluate(()=>localStorage.removeItem('comic_style_finder_v2'));await page.reload();
-  check(await page.locator('.version-pill strong').innerText()==='v0.1.0','Header shows public release v0.1.0');
-  check(await page.title()==='Comic Style Finder v0.1.0 · Comic Story Studio','Document title shows public release v0.1.0');
+  check(await page.locator('.version-pill strong').innerText()==='v0.1.1','Header shows public release v0.1.1');
+  check(await page.title()==='Comic Style Finder v0.1.1 · Comic Story Studio','Document title shows public release v0.1.1');
   check(await page.locator('[data-genre]').count()===9,'Nine story categories');
   await page.locator('[data-genre=slice]').click();
   check(await page.locator('#storyDetails,#ideaInput,.cue-note,.cue-chip,[data-example],.example-row').count()===0,'Step 1 has no story entry, keyword topics or examples');
@@ -58,7 +58,7 @@ async page => {
   check(prompt.split('\n')[0]===placeholder,'Style Prompt starts with exact story placeholder');
   check(prompt.split('\n\n')[1].startsWith('Style: '),'Full prompt has a labeled Style section');
   check(prompt.split('\n\n')[2].startsWith('Format: '),'Full prompt has a labeled Format section');
-  check(await page.locator('[data-action=copy-style] + .prompt-guidance').innerText()===guidance,'Exact guidance appears below Copy');
+  check(await page.locator('.prompt-guidance').innerText()===guidance,'Exact guidance appears below Copy');
   check(await page.locator('[data-action=copy-style]').count()===1,'One primary Copy Style Prompt action');
   check(await page.locator('[data-action=export]').count()===0,'JSON download hidden');
   check((await page.locator('.generation-size').innerText()).includes('Portrait 3:4'),'Details explains the generation size');

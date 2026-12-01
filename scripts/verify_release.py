@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check the v0.1.0 release package, artwork, and source/standalone parity."""
+"""Check the v0.1.1 release package, artwork, and source/standalone parity."""
 from pathlib import Path
 from PIL import Image
 import base64, hashlib, json, re
 import xml.etree.ElementTree as ET
 from build_standalone import build_html
 root=Path(__file__).resolve().parent.parent
-standalone=root/'build/comic-style-finder-v0.1.0.html'
+standalone=root/'build/comic-style-finder-v0.1.1.html'
 assert standalone.is_file()
 assert (root/'docs/DEVELOPMENT.md').read_text().count('art/contact-96.jpg')>=1
 assert (root/'art/contact-96.jpg').is_file()
@@ -47,6 +47,6 @@ data=json.loads(m.group(1))
 assert len(data)==96
 for i in range(1,97):
     assert base64.b64decode(data[str(i)].split(',',1)[1])==(root/'art'/f'{i:03d}.webp').read_bytes(), f'Stale embedded art at {i}'
-assert '<title>Comic Style Finder v0.1.0 · Comic Story Studio</title>' in html
-assert '<strong>v0.1.0</strong>' in html
+assert '<title>Comic Style Finder v0.1.1 · Comic Story Studio</title>' in html
+assert '<strong>v0.1.1</strong>' in html
 print('OK: 96 current WebP previews and raster masters; exact generation prompts and hashes; 96 legacy SVG sources; contact sheet present; standalone HTML/CSS/JS match source; all 96 embedded assets match new WebP files; no legacy HTML in the root.')

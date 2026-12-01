@@ -4,19 +4,18 @@ User-facing changes follow Keep a Changelog. Each public release uses Semantic V
 
 ## Unreleased
 
+## [0.1.1] - 2026-12-01
+
 ### Added
 
-- Visitor guide with a sample gallery, illustrated walkthrough, copied prompt example, social preview and MIT license.
-- Development guide preserving the technical documentation and media-reproduction instructions.
+- Save the selected sample and use it as a visual reference alongside the copied prompt.
 
 ### Changed
 
-- Organize tests in `tests/`, tooling in `scripts/` and artwork sources in `art/sources/`.
-- Build the release HTML into ignored `build/` output; Vercel rebuilds the same standalone into `dist/index.html`. Application behavior, prompts, scoring and sample artwork are unchanged.
-
-### Removed
-
-- Generated versioned HTML from the repository root; the published release download remains available.
+- Align the finder with rockyfu.com's sienna primary color and system-sans typography, with white surfaces and charcoal text.
+- Simplify step navigation and improve choice grids, selection feedback, form contrast and responsive catalog layouts.
+- Keep Continue and Back visible on phones while the question's choices scroll.
+- Place the sample beside its prompt on wide screens; keep the title and return action above the sample on phones.
 
 ## [0.1.0] - 2026-10-30
 
